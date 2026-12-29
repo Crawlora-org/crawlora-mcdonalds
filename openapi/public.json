@@ -1,0 +1,1142 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "error_code": {
+          "description": "ErrorCode is a stable text code for the failure. Only errors have it.",
+          "type": "string"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        },
+        "retryable": {
+          "description": "Retryable tells whether the same request may succeed later without a change. Only errors have it.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "mcdonalds.CategoriesResponse": {
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/mcdonalds.Category"
+          },
+          "type": "array"
+        },
+        "count": {
+          "example": 13,
+          "type": "integer"
+        },
+        "country": {
+          "description": "Country echoes the market these slugs belong to. Slugs are NOT\nportable across markets -- pass the same country back to\n/mcdonalds/menu.",
+          "example": "us",
+          "type": "string"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mcdonalds.Category": {
+      "properties": {
+        "name": {
+          "example": "Breakfast",
+          "type": "string"
+        },
+        "slug": {
+          "example": "breakfast",
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mcdonalds.ItemComponent": {
+      "properties": {
+        "allergens": {
+          "type": "string"
+        },
+        "ingredients": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mcdonalds.ItemListEntry": {
+      "properties": {
+        "allergens": {
+          "type": "string"
+        },
+        "components": {
+          "description": "Components is the per-part ingredient/allergen breakdown -- e.g. a\nburger's bun, patty, cheese and condiment each carry their own\nstatement. Absent for a single-part item.",
+          "items": {
+            "$ref": "#/definitions/mcdonalds.ItemComponent"
+          },
+          "type": "array"
+        },
+        "description": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field of this record that the typed fields\nabove do not model, mirroring the upstream shape. Nothing the upstream\nsends is dropped.",
+          "type": "object"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "ingredients": {
+          "type": "string"
+        },
+        "item_id": {
+          "example": "200466",
+          "type": "string"
+        },
+        "name": {
+          "example": "Quarter Pounder with Cheese",
+          "type": "string"
+        },
+        "nutrients": {
+          "items": {
+            "$ref": "#/definitions/mcdonalds.Nutrient"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "mcdonalds.ItemListResponse": {
+      "properties": {
+        "count": {
+          "example": 3,
+          "type": "integer"
+        },
+        "country": {
+          "example": "us",
+          "type": "string"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/mcdonalds.ItemListEntry"
+          },
+          "type": "array"
+        },
+        "requested": {
+          "description": "Requested echoes the id list as asked for, so a caller can tell which\nids McDonald's returned nothing for.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mcdonalds.ItemResponse": {
+      "properties": {
+        "allergens": {
+          "description": "Allergens is McDonald's own allergen statement for the item.",
+          "type": "string"
+        },
+        "country": {
+          "description": "Country echoes the market this item was read from. Item ids are NOT\nportable across markets.",
+          "example": "us",
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field of this record that the typed fields\nabove do not model, mirroring the upstream shape. Nothing the upstream\nsends is dropped.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "ingredients": {
+          "description": "Ingredients is the full ingredient statement.",
+          "type": "string"
+        },
+        "item_id": {
+          "example": "200463",
+          "type": "string"
+        },
+        "name": {
+          "example": "Big Mac",
+          "type": "string"
+        },
+        "nutrients": {
+          "description": "Nutrients are the published per-serving nutrition values.",
+          "items": {
+            "$ref": "#/definitions/mcdonalds.Nutrient"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mcdonalds.MenuItemSummary": {
+      "properties": {
+        "calories": {
+          "description": "Calories is McDonald's own per-item calorie label where the category\npage prints one; often blank.",
+          "example": "460 Cal.",
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "item_id": {
+          "example": "200300",
+          "type": "string"
+        },
+        "name": {
+          "example": "Bacon, Egg & Cheese Biscuit",
+          "type": "string"
+        },
+        "product_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mcdonalds.MenuResponse": {
+      "properties": {
+        "category": {
+          "example": "breakfast",
+          "type": "string"
+        },
+        "count": {
+          "example": 32,
+          "type": "integer"
+        },
+        "country": {
+          "example": "us",
+          "type": "string"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/mcdonalds.MenuItemSummary"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mcdonalds.Nutrient": {
+      "properties": {
+        "daily_value": {
+          "description": "DailyValue is the percent-daily-value where McDonald's prints one.",
+          "example": "45",
+          "type": "string"
+        },
+        "key": {
+          "description": "Key is McDonald's stable machine identifier for the nutrient\n(e.g. \"calories\"), safer to match on than the display name.",
+          "example": "calories",
+          "type": "string"
+        },
+        "name": {
+          "example": "Calories",
+          "type": "string"
+        },
+        "unit": {
+          "example": "Cal.",
+          "type": "string"
+        },
+        "value": {
+          "description": "Value is kept as a string because McDonald's publishes values like\n\"580\", \"1060\" and occasionally non-numeric qualifiers; parsing to a\nnumber here would silently drop the latter.",
+          "example": "580",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mcdonalds.Restaurant": {
+      "properties": {
+        "address": {
+          "example": "160 Broadway",
+          "type": "string"
+        },
+        "city": {
+          "example": "New York",
+          "type": "string"
+        },
+        "delivery_url": {
+          "description": "DeliveryURL is the store's delivery deep link when one is published.\nNote McDonald's points this at a third-party delivery platform.",
+          "type": "string"
+        },
+        "drive_thru_hours": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field of this record that the typed fields\nabove do not model, mirroring the upstream shape. Nothing the upstream\nsends is dropped.",
+          "type": "object"
+        },
+        "facilities": {
+          "description": "Facilities are McDonald's own amenity codes for the restaurant\n(e.g. GIFTCARDS, MOBILEOFFERS, DRIVETHRU, WIFI).",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "hours": {
+          "description": "Hours is the full week where McDonald's publishes it.",
+          "items": {
+            "$ref": "#/definitions/mcdonalds.RestaurantHours"
+          },
+          "type": "array"
+        },
+        "latitude": {
+          "example": 40.709438,
+          "type": "number"
+        },
+        "longitude": {
+          "example": -74.010086,
+          "type": "number"
+        },
+        "name": {
+          "example": "160 BROADWAY",
+          "type": "string"
+        },
+        "open_status": {
+          "example": "OPEN",
+          "type": "string"
+        },
+        "postal_code": {
+          "example": "10038",
+          "type": "string"
+        },
+        "state": {
+          "example": "NY",
+          "type": "string"
+        },
+        "store_id": {
+          "example": "10528",
+          "type": "string"
+        },
+        "telephone": {
+          "example": "(212) 385-2066",
+          "type": "string"
+        },
+        "timezone": {
+          "type": "string"
+        },
+        "today_hours": {
+          "description": "TodayHours and DriveThruHours are the published windows for today.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mcdonalds.RestaurantHours": {
+      "properties": {
+        "day_of_week": {
+          "example": "monday",
+          "type": "string"
+        },
+        "hours": {
+          "example": "00:00 - 00:00",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mcdonalds.RestaurantMenuChoice": {
+      "properties": {
+        "options": {
+          "items": {
+            "$ref": "#/definitions/mcdonalds.RestaurantMenuChoiceOption"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "mcdonalds.RestaurantMenuChoiceOption": {
+      "properties": {
+        "item_id": {
+          "example": "14877",
+          "type": "string"
+        },
+        "name": {
+          "example": "Lemonade",
+          "type": "string"
+        },
+        "price_delta": {
+          "description": "PriceDelta is the additional eat-in/pickup cost of choosing this\noption instead of what's already included: 0 for a same-priced\nswap, negative for a cheaper one, and equal to the option's own\nfull price for an add-on choice (nothing is included to offset\nagainst).",
+          "example": 0.4,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "mcdonalds.RestaurantMenuItem": {
+      "properties": {
+        "choices": {
+          "description": "Choices lists this item's customizable components McDonald's\npublishes a curated substitute/add-on list for -- e.g. a meal's\ndrink upgrade options, or a dip-able item's sauce choices -- with\nthe live eat-in/pickup price delta for each real alternative.\nPresent only when the upstream payload exposed at least one such\nchoice for this item; see the package doc comment for how these are\nderived and the deliberate fail-closed rule behind what gets left\nout (in particular, plain entree/side substitution is not exposed\nat all -- McDonald's does not publish a curated candidate list for\nit, only for upgrade/add-on style choices).",
+          "items": {
+            "$ref": "#/definitions/mcdonalds.RestaurantMenuChoice"
+          },
+          "type": "array"
+        },
+        "delivery_price": {
+          "example": 8.39,
+          "type": "number"
+        },
+        "eat_in_price": {
+          "example": 7.29,
+          "type": "number"
+        },
+        "family_group": {
+          "description": "FamilyGroup is McDonald's own internal product classification (e.g.\nREGULAR_ENTREE, DESSERT) -- not the same category list\n/mcdonalds/categories returns, and not always present.",
+          "example": "REGULAR_ENTREE",
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "item_id": {
+          "example": "5",
+          "type": "string"
+        },
+        "name": {
+          "example": "Big Mac®",
+          "type": "string"
+        },
+        "pickup_price": {
+          "example": 7.29,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "mcdonalds.RestaurantMenuResponse": {
+      "properties": {
+        "count": {
+          "example": 563,
+          "type": "integer"
+        },
+        "currency": {
+          "example": "$",
+          "type": "string"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/mcdonalds.RestaurantMenuItem"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "store_id": {
+          "example": "10528",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mcdonalds.RestaurantsResponse": {
+      "properties": {
+        "count": {
+          "example": 5,
+          "type": "integer"
+        },
+        "country": {
+          "description": "Country echoes the market searched, so a response is self-describing\nwhen several markets are queried in one workflow.",
+          "example": "us",
+          "type": "string"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "restaurants": {
+          "items": {
+            "$ref": "#/definitions/mcdonalds.Restaurant"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mcdonalds.categoriesResponseDoc": {
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/mcdonalds.CategoriesResponse"
+        },
+        "error_code": {
+          "description": "ErrorCode is a stable text code for the failure. Only errors have it.",
+          "type": "string"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        },
+        "retryable": {
+          "description": "Retryable tells whether the same request may succeed later without a change. Only errors have it.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "mcdonalds.itemListResponseDoc": {
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/mcdonalds.ItemListResponse"
+        },
+        "error_code": {
+          "description": "ErrorCode is a stable text code for the failure. Only errors have it.",
+          "type": "string"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        },
+        "retryable": {
+          "description": "Retryable tells whether the same request may succeed later without a change. Only errors have it.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "mcdonalds.itemResponseDoc": {
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/mcdonalds.ItemResponse"
+        },
+        "error_code": {
+          "description": "ErrorCode is a stable text code for the failure. Only errors have it.",
+          "type": "string"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        },
+        "retryable": {
+          "description": "Retryable tells whether the same request may succeed later without a change. Only errors have it.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "mcdonalds.menuResponseDoc": {
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/mcdonalds.MenuResponse"
+        },
+        "error_code": {
+          "description": "ErrorCode is a stable text code for the failure. Only errors have it.",
+          "type": "string"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        },
+        "retryable": {
+          "description": "Retryable tells whether the same request may succeed later without a change. Only errors have it.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "mcdonalds.restaurantMenuResponseDoc": {
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/mcdonalds.RestaurantMenuResponse"
+        },
+        "error_code": {
+          "description": "ErrorCode is a stable text code for the failure. Only errors have it.",
+          "type": "string"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        },
+        "retryable": {
+          "description": "Retryable tells whether the same request may succeed later without a change. Only errors have it.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "mcdonalds.restaurantsResponseDoc": {
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/mcdonalds.RestaurantsResponse"
+        },
+        "error_code": {
+          "description": "ErrorCode is a stable text code for the failure. Only errors have it.",
+          "type": "string"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        },
+        "retryable": {
+          "description": "Retryable tells whether the same request may succeed later without a change. Only errors have it.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/mcdonalds/categories": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one market's McDonald's menu categories -- 13 in the United States at time of writing, including breakfast, burgers, chicken-and-fish-sandwiches, mcnuggets-and-mccrispy-strips, snack-wrap, fries-sides, happy-meal, sweets-treats, mccafe-coffees, drinks, sauces-and-condiments and the two value menus; other markets publish their own, from 6 in Switzerland to 17 in Australia. Each entry's slug is the value GET /mcdonalds/menu takes. Slugs are not portable between markets, so pass the same country back. Eight markets publish a reachable menu, fewer than the ten the restaurant locator covers.",
+        "operationId": "mcdonalds-categories",
+        "parameters": [
+          {
+            "description": "Market (default us). One of us, ca, gb, au, ie, nz, ch, se.",
+            "enum": [
+              "us",
+              "ca",
+              "gb",
+              "au",
+              "ie",
+              "nz",
+              "ch",
+              "se"
+            ],
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "us"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mcdonalds.categoriesResponseDoc"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List McDonald's menu categories",
+        "tags": [
+          "mcdonalds"
+        ]
+      }
+    },
+    "/mcdonalds/item": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one McDonald's item's published nutrition detail: the full per-serving nutrient list (calories, protein, carbohydrates, total and saturated fat, trans fat, cholesterol, sodium, fibre, sugars, vitamins and minerals -- 21 values for a Big Mac), each with a stable machine key, a unit and a percent-daily-value where McDonald's prints one; plus the item's marketing description, allergen statement, full ingredient statement and image. Item ids come from GET /mcdonalds/menu and are market-specific, so pass the same country back. Seven markets serve this endpoint, fewer than the eight publishing a menu -- Great Britain has a menu but no nutrition surface. Combo meals legitimately carry no nutrient list. Prices are not available on this surface.",
+        "operationId": "mcdonalds-item",
+        "parameters": [
+          {
+            "description": "McDonald's numeric product id, from /mcdonalds/menu",
+            "in": "query",
+            "name": "item_id",
+            "required": true,
+            "type": "string",
+            "x-example": "200463"
+          },
+          {
+            "description": "Market (default us). One of us, ca, au, ie, nz, ch, se. Must match the market the item id came from.",
+            "enum": [
+              "us",
+              "ca",
+              "au",
+              "ie",
+              "nz",
+              "ch",
+              "se"
+            ],
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "us"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mcdonalds.itemResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get one McDonald's item's nutrition",
+        "tags": [
+          "mcdonalds"
+        ]
+      }
+    },
+    "/mcdonalds/item-list": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the same published nutrition detail as GET /mcdonalds/item for up to 20 items in one call, plus the per-component ingredient and allergen breakdown that the single-item endpoint does not expose -- a composite item's overall allergen statement is the union of its parts' (a burger's bun, patty, cheese and condiment each carry their own ingredient statement and allergens), so this is the source to use when the full breakdown matters, not just the item-level summary. Item ids come from GET /mcdonalds/menu and are market-specific, so pass the same country back. The response echoes the requested ids so a caller can tell which ones McDonald's returned nothing for.",
+        "operationId": "mcdonalds-item-list",
+        "parameters": [
+          {
+            "description": "Comma-separated McDonald's numeric product ids, up to 20",
+            "in": "query",
+            "name": "item_ids",
+            "required": true,
+            "type": "string",
+            "x-example": "200463,200466,200476"
+          },
+          {
+            "description": "Market (default us). One of us, ca, au, ie, nz, ch, se. Must match the market the item ids came from.",
+            "enum": [
+              "us",
+              "ca",
+              "au",
+              "ie",
+              "nz",
+              "ch",
+              "se"
+            ],
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "us"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mcdonalds.itemListResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get nutrition and allergen detail for a batch of McDonald's items",
+        "tags": [
+          "mcdonalds"
+        ]
+      }
+    },
+    "/mcdonalds/menu": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the items in one McDonald's menu category: each item's numeric id, name, product page URL and image. The item id is what GET /mcdonalds/item takes for full nutrition. Category slugs come from GET /mcdonalds/categories and must be paired with the country they came from -- both slugs and item ids are market-specific. Prices are not available; McDonald's does not publish them on this surface. A calorie label is included per item where the category page prints one, which is often blank.",
+        "operationId": "mcdonalds-menu",
+        "parameters": [
+          {
+            "description": "Category slug from /mcdonalds/categories",
+            "in": "query",
+            "name": "category",
+            "required": true,
+            "type": "string",
+            "x-example": "breakfast"
+          },
+          {
+            "description": "Market (default us). One of us, ca, gb, au, ie, nz, ch, se. Must match the market the slug came from.",
+            "enum": [
+              "us",
+              "ca",
+              "gb",
+              "au",
+              "ie",
+              "nz",
+              "ch",
+              "se"
+            ],
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "us"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mcdonalds.menuResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List one McDonald's menu category's items",
+        "tags": [
+          "mcdonalds"
+        ]
+      }
+    },
+    "/mcdonalds/restaurant-menu": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one restaurant's full menu with real prices: item name, image and independently-priced eat-in, pickup and delivery listings, since a McDonald's restaurant genuinely sells a different catalog (and different prices) per channel -- delivery is typically marked up over eat-in/pickup, and some items are channel-exclusive. Where McDonald's publishes a curated substitute or add-on list for an item (a meal's drink upgrade, a dip-able item's sauce choices), each real alternative is included with its own eat-in/pickup price delta -- plain entree or side substitution is not covered, since McDonald's does not publish a curated candidate list for it. This is the only endpoint in this family that publishes prices; every other McDonald's endpoint's source never does. US restaurants only. The store id comes from GET /mcdonalds/restaurants' store_id field.",
+        "operationId": "mcdonalds-restaurant-menu",
+        "parameters": [
+          {
+            "description": "McDonald's numeric store number, from /mcdonalds/restaurants",
+            "in": "query",
+            "name": "store_id",
+            "required": true,
+            "type": "string",
+            "x-example": "10528"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mcdonalds.restaurantMenuResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get one McDonald's restaurant's priced menu",
+        "tags": [
+          "mcdonalds"
+        ]
+      }
+    },
+    "/mcdonalds/restaurants": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns McDonald's restaurants near a latitude/longitude, in any of ten markets. Each restaurant carries its store id, name, street address, city, state, postal code, phone, coordinates, timezone, open status, today's dining and drive-thru hours, the full published week of hours, and McDonald's own amenity codes (for example DRIVETHRU, WIFI, MOBILEOFFERS, GIFTCARDS). A delivery deep link is included where McDonald's publishes one; note it points at a third-party delivery platform. A coordinate with no McDonald's nearby returns an empty list rather than an error. Set country to search outside the United States -- the locator covers more markets than the menu and item endpoints do, so a country valid here is not necessarily valid there.",
+        "operationId": "mcdonalds-restaurants",
+        "parameters": [
+          {
+            "description": "Search center latitude",
+            "in": "query",
+            "name": "latitude",
+            "required": true,
+            "type": "number",
+            "x-example": 40.7128
+          },
+          {
+            "description": "Search center longitude",
+            "in": "query",
+            "name": "longitude",
+            "required": true,
+            "type": "number",
+            "x-example": -74.006
+          },
+          {
+            "description": "Search radius in miles, 1-100 (default 20)",
+            "in": "query",
+            "name": "radius",
+            "type": "integer",
+            "x-example": 20
+          },
+          {
+            "description": "Maximum restaurants to return, 1-50 (default 10)",
+            "in": "query",
+            "name": "max_results",
+            "type": "integer",
+            "x-example": 10
+          },
+          {
+            "description": "Market to search (default us). One of us, gb, ca, au, de, ie, nz, ch, nl, se.",
+            "enum": [
+              "us",
+              "gb",
+              "ca",
+              "au",
+              "de",
+              "ie",
+              "nz",
+              "ch",
+              "nl",
+              "se"
+            ],
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "us"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mcdonalds.restaurantsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Find McDonald's restaurants near a location",
+        "tags": [
+          "mcdonalds"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "mcdonalds"
+    }
+  ]
+}

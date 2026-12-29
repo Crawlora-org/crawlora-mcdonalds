@@ -1,0 +1,398 @@
+{
+  "platform": "mcdonalds",
+  "operationCount": 6,
+  "operationIds": [
+    "mcdonalds-categories",
+    "mcdonalds-item",
+    "mcdonalds-item-list",
+    "mcdonalds-menu",
+    "mcdonalds-restaurant-menu",
+    "mcdonalds-restaurants"
+  ],
+  "methods": {
+    "categories": "mcdonalds-categories",
+    "item": "mcdonalds-item",
+    "item_list": "mcdonalds-item-list",
+    "menu": "mcdonalds-menu",
+    "restaurant_menu": "mcdonalds-restaurant-menu",
+    "restaurants": "mcdonalds-restaurants"
+  },
+  "operations": {
+    "mcdonalds-categories": {
+      "id": "mcdonalds-categories",
+      "method": "GET",
+      "path": "/mcdonalds/categories",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "us",
+            "ca",
+            "gb",
+            "au",
+            "ie",
+            "nz",
+            "ch",
+            "se"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Market (default us). One of us, ca, gb, au, ie, nz, ch, se.",
+          "enum": [
+            "us",
+            "ca",
+            "gb",
+            "au",
+            "ie",
+            "nz",
+            "ch",
+            "se"
+          ],
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "us"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mcdonalds-item": {
+      "id": "mcdonalds-item",
+      "method": "GET",
+      "path": "/mcdonalds/item",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "item_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "us",
+            "ca",
+            "au",
+            "ie",
+            "nz",
+            "ch",
+            "se"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "McDonald's numeric product id, from /mcdonalds/menu",
+          "in": "query",
+          "name": "item_id",
+          "required": true,
+          "type": "string",
+          "x-example": "200463"
+        },
+        {
+          "description": "Market (default us). One of us, ca, au, ie, nz, ch, se. Must match the market the item id came from.",
+          "enum": [
+            "us",
+            "ca",
+            "au",
+            "ie",
+            "nz",
+            "ch",
+            "se"
+          ],
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "us"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mcdonalds-item-list": {
+      "id": "mcdonalds-item-list",
+      "method": "GET",
+      "path": "/mcdonalds/item-list",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "item_ids",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "us",
+            "ca",
+            "au",
+            "ie",
+            "nz",
+            "ch",
+            "se"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Comma-separated McDonald's numeric product ids, up to 20",
+          "in": "query",
+          "name": "item_ids",
+          "required": true,
+          "type": "string",
+          "x-example": "200463,200466,200476"
+        },
+        {
+          "description": "Market (default us). One of us, ca, au, ie, nz, ch, se. Must match the market the item ids came from.",
+          "enum": [
+            "us",
+            "ca",
+            "au",
+            "ie",
+            "nz",
+            "ch",
+            "se"
+          ],
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "us"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mcdonalds-menu": {
+      "id": "mcdonalds-menu",
+      "method": "GET",
+      "path": "/mcdonalds/menu",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "category",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "us",
+            "ca",
+            "gb",
+            "au",
+            "ie",
+            "nz",
+            "ch",
+            "se"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Category slug from /mcdonalds/categories",
+          "in": "query",
+          "name": "category",
+          "required": true,
+          "type": "string",
+          "x-example": "breakfast"
+        },
+        {
+          "description": "Market (default us). One of us, ca, gb, au, ie, nz, ch, se. Must match the market the slug came from.",
+          "enum": [
+            "us",
+            "ca",
+            "gb",
+            "au",
+            "ie",
+            "nz",
+            "ch",
+            "se"
+          ],
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "us"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mcdonalds-restaurant-menu": {
+      "id": "mcdonalds-restaurant-menu",
+      "method": "GET",
+      "path": "/mcdonalds/restaurant-menu",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "store_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "McDonald's numeric store number, from /mcdonalds/restaurants",
+          "in": "query",
+          "name": "store_id",
+          "required": true,
+          "type": "string",
+          "x-example": "10528"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mcdonalds-restaurants": {
+      "id": "mcdonalds-restaurants",
+      "method": "GET",
+      "path": "/mcdonalds/restaurants",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "latitude",
+          "in": "query",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "longitude",
+          "in": "query",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "radius",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "max_results",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "us",
+            "gb",
+            "ca",
+            "au",
+            "de",
+            "ie",
+            "nz",
+            "ch",
+            "nl",
+            "se"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Search center latitude",
+          "in": "query",
+          "name": "latitude",
+          "required": true,
+          "type": "number",
+          "x-example": 40.7128
+        },
+        {
+          "description": "Search center longitude",
+          "in": "query",
+          "name": "longitude",
+          "required": true,
+          "type": "number",
+          "x-example": -74.006
+        },
+        {
+          "description": "Search radius in miles, 1-100 (default 20)",
+          "in": "query",
+          "name": "radius",
+          "type": "integer",
+          "x-example": 20
+        },
+        {
+          "description": "Maximum restaurants to return, 1-50 (default 10)",
+          "in": "query",
+          "name": "max_results",
+          "type": "integer",
+          "x-example": 10
+        },
+        {
+          "description": "Market to search (default us). One of us, gb, ca, au, de, ie, nz, ch, nl, se.",
+          "enum": [
+            "us",
+            "gb",
+            "ca",
+            "au",
+            "de",
+            "ie",
+            "nz",
+            "ch",
+            "nl",
+            "se"
+          ],
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "us"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}
